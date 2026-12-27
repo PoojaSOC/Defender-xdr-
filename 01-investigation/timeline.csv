@@ -1,0 +1,13 @@
+timestamp_utc,event,recipient,message_reference,evidence_source,significance
+2026-10-21 00:03,Legitimate invoice NW-4820 received,Ava Morgan,8c4b9d20-01d0-4c78-8c46-354bb2c7a022,known_invoice_headers; message_evidence.csv,Legitimate supplier message used for comparison
+2026-10-21 00:06,Successful Exchange Online sign-in with MFA,Maya Perera,N/A,sign_in_evidence.csv,Sign-in from known managed device
+2026-10-21 00:11,Legitimate supplier URL clicked,Ava Morgan,NW-4820,url_click_evidence.csv,Allowed click associated with legitimate invoice
+2026-10-21 00:12,Suspicious invoice NW-4821 received,Maya Perera; Liam Chen,8c4b9d20-01d0-4c78-8c46-354bb2c7a021,message_evidence.csv,Suspicious message delivered to both recipients
+2026-10-21 00:17,Internal training email with matching subject received,Liam Chen,8c4b9d20-01d0-4c78-8c46-354bb2c7a023,message_evidence.csv,Subject collision; different sender and message identifier
+2026-10-21 00:19,Suspicious URL click blocked,Maya Perera,NW-4821,url_click_evidence.csv,Blocked navigation recorded; does not establish compromise
+2026-10-21 00:24,Internal training URL clicked,Liam Chen,8c4b9d20-01d0-4c78-8c46-354bb2c7a023,url_click_evidence.csv,Click relates to training email, not suspicious invoice
+2026-10-21 00:26,Failed Exchange Online sign-in,Maya Perera,N/A,sign_in_evidence.csv,Unrecognised source requires identity investigation
+2026-10-21 00:29,Suspicious follow-up invoice blocked and quarantined,Ava Morgan,8c4b9d20-01d0-4c78-8c46-354bb2c7a024,message_evidence.csv,Follow-up message was not delivered to the Inbox
+2026-10-21 00:31,Successful Exchange Online sign-in with MFA,Liam Chen,N/A,sign_in_evidence.csv,Sign-in from known managed device
+2026-10-21 00:35,Zero-hour auto purge moved Maya's message to quarantine,Maya Perera,8c4b9d20-01d0-4c78-8c46-354bb2c7a021,post_delivery_events.csv,Post-delivery remediation recorded
+2026-10-21 00:42,Latest evidence observation recorded,Multiple recipients,N/A,message_evidence.csv,Last observed time for relevant message records
