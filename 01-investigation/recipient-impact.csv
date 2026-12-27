@@ -1,0 +1,5 @@
+recipient,message_subject,network_message_id,classification,original_location,latest_location,user_interaction,recommended_action,evidence_reference
+Maya Perera,NW-4821,8c4b9d20-01d0-4c78-8c46-354bb2c7a021,Phishing,Inbox,Quarantine,Suspicious URL click blocked at 00:19 UTC; failed sign-in at 00:26 UTC,Review identity sign-in and confirm quarantine status,message_evidence.csv; url_click_evidence.csv; post_delivery_events.csv; sign_in_evidence.csv
+Liam Chen,NW-4821,8c4b9d20-01d0-4c78-8c46-354bb2c7a021,Phishing,Inbox,Inbox,No matching suspicious-message click record in supplied evidence; coverage is limited,Quarantine or remove the remaining suspicious message,message_evidence.csv; url_click_evidence.csv
+Ava Morgan,NW-4820,8c4b9d20-01d0-4c78-8c46-354bb2c7a022,Legitimate,Inbox,Inbox,Legitimate supplier URL click allowed,No phishing containment required; retain as comparison evidence,message_evidence.csv; url_click_evidence.csv
+Ava Morgan,NW-4821 follow-up,8c4b9d20-01d0-4c78-8c46-354bb2c7a024,Phishing,Quarantine,Quarantine,No matching click event supplied,Confirm quarantine status and retain evidence,message_evidence.csv; post_delivery_events.csv
