@@ -106,17 +106,8 @@ Key findings:
 5. Preserve relevant message, click, authentication and remediation evidence.
 6. Request additional telemetry where the supplied evidence does not establish user or account activity conclusively.
 
-## 6. Project Documentation
 
-| Folder or file | Description |
-|---|---|
-| `01-investigation/` | Recipient impact assessment, UTC timeline and investigation findings |
-| `02-implementation/` | Live lab setup, configuration and email investigation activities |
-| `03-validation/` | Validation checks, results and documented limitations |
-| `04-soc-handover/` | Incident summary, response recommendations and escalation decisions |
-| `Screenshots-Sanitized/` | Sanitised screenshots supporting implementation and validation |
-
-## 7. Evidence Integrity
+## 6. Evidence Integrity
 
 This project distinguishes live lab observations from supplied synthetic investigation data.
 
@@ -128,7 +119,7 @@ Screenshots and evidence uploaded publicly must be reviewed and sanitised to rem
 
 Each screenshot should have a descriptive caption explaining what it verifies.
 
-## 8. Conclusion
+## 7. Conclusion
 
 The investigation identified NW-4821 and its related follow-up as phishing messages within the supplied synthetic evidence. The evidence supported containment of remaining suspicious messages and further identity investigation.
 
