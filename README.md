@@ -2,91 +2,136 @@
 
 ## 1. Business Context
 
-FinRetail Global identified a suspicious invoice email reported by an employee. The email appeared to relate to an expected supplier invoice but contained inconsistencies in the sender information and email authentication results.
+FinRetail Global identified a suspicious invoice email reported by an employee in Accounts Payable. The message appeared to relate to an expected supplier invoice but contained inconsistencies in the sender information and email authentication results.
 
-The objective of this investigation was to determine whether the reported invoice was malicious, identify affected recipients, review user exposure, and recommend appropriate security response actions.
+The investigation aimed to determine which messages were associated with the incident, identify affected recipients, assess potential user exposure and recommend appropriate security response actions.
 
 **Case reference:** SOC-261021-03  
 **Investigation date:** 21 October 2026  
-**Environment:** Microsoft Defender XDR
+**Investigation window:** 00:00–00:45 UTC  
+**Environment:** Microsoft Defender XDR and Microsoft 365 E5
 
 ## 2. Lab Scope
 
-The project involved two evidence sources:
+This project used two separate evidence sources.
 
 ### Live Lab Observations
 
-Practical activities were performed in a Microsoft 365 E5 environment with Microsoft Defender for Office 365 Plan 2.
+Practical activities were performed in a Microsoft 365 E5 environment with Microsoft Defender for Office 365 Plan 2 availability.
 
 Activities included:
 
-- Verifying the Defender for Office 365 licence and pilot mailboxes.
-- Configuring and reviewing Safe Links protection.
+- Verifying Defender for Office 365 licensing and pilot mailbox availability.
+- Reviewing Safe Links protection configuration.
 - Sending and investigating controlled test emails.
-- Reviewing message details, URL information and available threat classifications in Microsoft Defender Explorer.
-- Recording test results and telemetry limitations.
+- Reviewing available message details, URL information and threat classifications in Microsoft Defender Explorer.
+- Recording test results and available telemetry limitations.
+
+**Defender for Office 365 Plan 2 licence verification**
+
+![Defender for Office 365 Plan 2 licence](Screenshots-Sanitized/P03-01-Defender-Office-365-Plan-2-Licence.png)
+
+**Safe Links protection configuration**
+
+![Safe Links protection enabled](Screenshots-Sanitized/P03-05-Safe-Links-Built-In-Protection-Enabled.png)
+
+**Defender email investigation details**
+
+![Defender email investigation](Screenshots-Sanitized/P03-04-Maya-Test-Email-Defender-Details-Redacted.png)
+
+**Live mail-flow validation**
+
+![Live mail-flow Defender details](Screenshots-Sanitized/P03-Live-Mail-Flow-Defender-Details.png)
 
 Live tests used benign email content and safe URLs. They were not used to reproduce the synthetic phishing incident.
 
 ### Synthetic Investigation Data
 
-The supplied synthetic evidence was used to investigate the invoice incident. It included:
+The supplied synthetic evidence pack was used to investigate the invoice incident.
 
-- Email headers and message records.
-- Recipient and delivery information.
-- URL click events.
+It included:
+
+- User case intake and evidence coverage notes.
+- Suspicious and legitimate message-header excerpts.
+- Recipient-level message delivery records.
+- URL click observations.
 - Post-delivery remediation events.
-- Sign-in records.
+- Exchange Online sign-in observations.
 
-Synthetic identifiers and domains are retained for the investigation analysis.
+The synthetic evidence represents the investigation scenario and is kept separate from observations made in the live Microsoft 365 environment.
 
 ## 3. Investigation Findings
 
-The investigation identified two invoice messages:
+The investigation identified four relevant message records involving three recipients.
 
-- **NW-4820:** Legitimate supplier invoice used as a comparison.
-- **NW-4821:** Suspicious invoice classified as phishing with high confidence.
+### Message classification
 
-The suspicious message used sender information that did not align with its authentication results. The investigation also identified a separate internal training email with the same subject, which was distinguished using message identifiers and sender information.
+- **NW-4820:** Legitimate Northwind supplier invoice delivered to Ava Morgan.
+- **NW-4821:** Suspicious invoice classified as phishing and delivered to Maya Perera and Liam Chen.
+- **Internal training message:** Used the same subject, Invoice NW-4821, but had a different message identifier and was classified as non-threat.
+- **NW-4821 follow-up:** A separate suspicious follow-up message addressed to Ava Morgan. It was blocked and remained in quarantine.
+
+### Email authentication
+
+The suspicious NW-4821 message used a visible sender domain that differed from its envelope sender and authentication domains.
+
+SPF and DKIM passed for the relay-promo.example domain, while DMARC failed for the visible northwind-billing.example sender domain.
+
+The authentication results therefore did not establish that the message was authorised by the approved Northwind supplier domain.
+
+The legitimate NW-4820 comparison message passed SPF, DKIM and DMARC for northwind-supply.example.
 
 ## 4. Case Disposition
 
-**Final disposition:** Phishing confirmed in the synthetic investigation evidence. No successful account compromise was established.
+**Final disposition:** Phishing confirmed in the supplied synthetic investigation evidence.  
+**Confidence:** High for the phishing classification. Successful account compromise was not established.
 
 Key findings:
 
-- Maya Perera's suspicious message was moved to quarantine through post-delivery remediation.
-- Maya's interaction with the suspicious URL was recorded as blocked.
-- A failed sign-in from an unrecognised source required further identity investigation.
-- Liam Chen's suspicious message remained in the Inbox and required containment.
-- Ava Morgan's legitimate invoice was distinguished from the suspicious follow-up message.
-- No supplied evidence confirmed credential entry or successful compromise.
+- Maya Perera's suspicious NW-4821 message was initially delivered to the Inbox and subsequently moved to quarantine through Zero-hour Auto Purge (ZAP).
+- Maya's recorded URL interaction was blocked in the managed Outlook client.
+- A failed Exchange Online sign-in from an unrecognised source was observed for Maya and requires further identity investigation.
+- Liam Chen's suspicious NW-4821 message remained in the Inbox and requires containment.
+- Liam's separate internal training message was distinguished using its message identifier and sender information.
+- Ava Morgan's legitimate NW-4820 invoice was distinguished from the suspicious NW-4821 follow-up message.
+- Ava's suspicious follow-up message was blocked and remained in quarantine.
+- The supplied evidence did not confirm credential entry or successful account compromise.
 
 ## 5. Key Response Decisions
 
-1. Recommend quarantining or removing Liam's remaining suspicious message.
-2. Review Maya's failed sign-in with the identity security team.
-3. Confirm the legitimate invoice with Procurement through an established communication channel.
-4. Retain the investigation evidence and document outstanding telemetry gaps.
+1. Recommend quarantining or removing Liam's remaining suspicious NW-4821 message.
+2. Review Maya's failed sign-in with the identity security team and assess relevant authentication and session evidence.
+3. Confirm the legitimate NW-4820 invoice with Procurement through an established communication channel.
+4. Verify that Ava's suspicious follow-up remains contained.
+5. Preserve relevant message, click, authentication and remediation evidence.
+6. Request additional telemetry where the supplied evidence does not establish user or account activity conclusively.
 
 ## 6. Project Documentation
 
 | Folder or file | Description |
 |---|---|
-| `investigation/` | Recipient impact, UTC timeline and investigation findings |
-| `implementation/` | Live lab setup and email investigation activities |
-| `validation/` | Validation checks, results and limitations |
-| `soc-handover/` | SOC response recommendations and escalation decisions |
-| `evidence/` | Sanitised screenshots, evidence excerpts and captions |
+| `01-investigation/` | Recipient impact assessment, UTC timeline and investigation findings |
+| `02-implementation/` | Live lab setup, configuration and email investigation activities |
+| `03-validation/` | Validation checks, results and documented limitations |
+| `04-soc-handover/` | Incident summary, response recommendations and escalation decisions |
+| `Screenshots-Sanitized/` | Sanitised screenshots supporting implementation and validation |
 
 ## 7. Evidence Integrity
 
-This project distinguishes live lab observations from supplied synthetic investigation data. Synthetic incident events are not presented as events observed in the live Microsoft 365 tenant.
+This project distinguishes live lab observations from supplied synthetic investigation data.
 
-Screenshots and evidence uploaded publicly must be reviewed and sanitised to remove real tenant names, account addresses, identifiers, network information and secrets.
+Synthetic incident events are not presented as events observed in the live Microsoft 365 tenant.
+
+The supplied evidence pack has limitations. Click observations cover managed Outlook clients only. Browser history, unmanaged-client telemetry, mailbox audit records and session data were not furnished.
+
+Screenshots and evidence uploaded publicly must be reviewed and sanitised to remove real tenant names, account addresses, identifiers, network information and secrets. Synthetic case identifiers and domains may be retained for analysis.
+
+Each screenshot should have a descriptive caption explaining what it verifies.
 
 ## 8. Conclusion
 
-The investigation identified NW-4821 as a phishing message with high confidence. The available evidence supported email containment and further identity investigation, but did not establish successful account compromise.
+The investigation identified NW-4821 and its related follow-up as phishing messages within the supplied synthetic evidence. The evidence supported containment of remaining suspicious messages and further identity investigation.
 
-The project demonstrates practical use of Microsoft Defender XDR investigation capabilities, email authentication analysis, recipient impact assessment, evidence validation and SOC handover documentation.
+The available observations did not establish successful account compromise. Additional identity and session evidence would be required to determine whether the failed sign-in was associated with any broader account exposure.
+
+This project demonstrates practical use of Microsoft Defender XDR investigation capabilities, email authentication analysis, recipient impact assessment, evidence validation and SOC handover documentation.
