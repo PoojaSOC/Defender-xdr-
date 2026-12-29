@@ -25,11 +25,19 @@ The Microsoft 365 E5 licence and Microsoft Defender for Office 365 Plan 2 availa
 
 The pilot mailboxes were prepared and access was verified through Outlook.
 
+**Defender for Office 365 Plan 2 licence verification**
+
+![Defender for Office 365 Plan 2 licence](../Screenshots-Sanitized/P03-01-Defender-Office-365-Plan-2-Licence.png)
+
 ### Step 2: Review Safe Links Protection
 
 Safe Links Built-in protection was reviewed in the Microsoft Defender portal.
 
 The configuration was observed as enabled.
+
+**Safe Links Built-in protection configuration**
+
+![Safe Links protection enabled](../Screenshots-Sanitized/P03-05-Safe-Links-Built-In-Protection-Enabled.png)
 
 ### Step 3: Send Controlled Test Emails
 
@@ -38,6 +46,18 @@ Benign test emails were sent between authorised pilot mailboxes.
 A safe Microsoft URL was used to examine email delivery and available URL-related information.
 
 No malicious attachments, phishing payloads or credential collection activities were used.
+
+**Maya pilot mailbox verification**
+
+![Maya Outlook mailbox verified](../Screenshots-Sanitized/P03-02-Maya-Outlook-Mailbox-Verified.png)
+
+**Maya test email received**
+
+![Maya test email received](../Screenshots-Sanitized/P03-03-Maya-Test-Email-Received.png)
+
+**Liam pilot mailbox verification**
+
+![Liam Outlook mailbox verified](../Screenshots-Sanitized/P03-08-Liam-Outlook-Mailbox-Verified.png)
 
 ### Step 4: Investigate Messages in Explorer
 
@@ -51,11 +71,23 @@ The investigation included checking:
 - Message details.
 - Extracted URLs and available URL threat information.
 
+**Maya test email – Defender message details**
+
+![Maya test email Defender details](../Screenshots-Sanitized/P03-04-Maya-Test-Email-Defender-Details-Redacted.png)
+
+**Ava test email – Defender message details**
+
+![Ava Safe Links test Defender details](../Screenshots-Sanitized/P03-09-Ava-Safe-Links-Test-Defender-Details.png)
+
 ### Step 5: Review URL Information
 
 The extracted URL information was examined to determine whether URLs were available and whether Defender had assigned a threat classification.
 
 For the controlled safe URL tests, the available URL threat information showed no threat classification.
+
+**Maya Safe Links URL analysis**
+
+![Maya Safe Links URL analysis](../Screenshots-Sanitized/P03-07-Maya-Safe-Links-URL-Analysis.png)
 
 ### Step 6: Review URL Click Telemetry
 
