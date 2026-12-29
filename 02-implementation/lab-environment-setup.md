@@ -17,7 +17,11 @@ The environment was configured for controlled testing with authorised pilot mail
 | URL protection | Safe Links |
 | Test environment | Microsoft 365 pilot environment |
 
-The Defender for Office 365 Plan 2 licence was verified in the lab.
+The Microsoft 365 E5 licence and Defender for Office 365 Plan 2 availability were verified in the lab.
+
+**Defender for Office 365 Plan 2 licence verification**
+
+![Defender for Office 365 Plan 2 licence](../Screenshots-Sanitized/P03-01-Defender-Office-365-Plan-2-Licence.png)
 
 ## 3. Pilot Group and Mailboxes
 
@@ -33,11 +37,23 @@ Three test mailboxes were prepared:
 
 Mailbox availability and access were checked before testing.
 
+**Maya pilot mailbox verification**
+
+![Maya Outlook mailbox verified](../Screenshots-Sanitized/P03-02-Maya-Outlook-Mailbox-Verified.png)
+
+**Liam pilot mailbox verification**
+
+![Liam Outlook mailbox verified](../Screenshots-Sanitized/P03-08-Liam-Outlook-Mailbox-Verified.png)
+
 ## 4. Safe Links Configuration
 
 Safe Links Built-in protection was reviewed in the Microsoft Defender environment.
 
 The built-in protection setting was observed as enabled.
+
+**Safe Links Built-in protection configuration**
+
+![Safe Links protection enabled](../Screenshots-Sanitized/P03-05-Safe-Links-Built-In-Protection-Enabled.png)
 
 Controlled tests used harmless URLs to review email delivery, URL extraction and available Defender investigation information.
 
@@ -65,4 +81,6 @@ Real tenant identifiers, account addresses and other sensitive environment detai
 
 This document describes the live Microsoft 365 lab setup and practical observations.
 
-It does not describe the synthetic invoice incident. That investigation is documented separately under `01-investigation/`.
+The email investigation procedure and detailed Defender Explorer findings are documented separately in `email-investigation.md`.
+
+The synthetic invoice investigation is documented under `01-investigation/`.
