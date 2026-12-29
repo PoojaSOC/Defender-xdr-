@@ -1,15 +1,41 @@
 # Investigation Findings
 
-## 1. Investigation Overview
+## 1. Live Email Investigation – Attachment and Security Review
+
+This section records findings from the controlled live email investigation performed in Microsoft Defender XDR. These results are separate from the synthetic suspicious invoice investigation documented in the following sections.
+
+### 1.1 Attachment Investigation
+
+- **Attachment status:** No attachments.
+- **Finding:** Microsoft Defender did not identify any attachments in the investigated email.
+- **Security significance:** No email attachments were present for further investigation or attachment scanning.
+
+### 1.2 Live Email Investigation Summary
+
+| Investigation area | Finding |
+|---|---|
+| Email delivery | Delivered |
+| Email authentication | SPF, DKIM and DMARC passed |
+| URL investigation | 11 URLs identified; all returned `Threat: None` |
+| Attachment investigation | No attachments identified |
+
+The controlled live investigation demonstrates how a SOC analyst reviews email delivery, authentication results, URLs and attachments in Microsoft Defender XDR.
+
+**Evidence note:** These findings relate only to the controlled live lab email. They must not be interpreted as findings from the synthetic suspicious invoice incident.
+
+---
+
+## 2. Synthetic Incident – Investigation Overview
 
 **Case reference:** SOC-261021-03  
 **Organisation:** FinRetail Global  
 **Investigation date:** 21 October 2026  
+**Investigation window:** 00:00–00:45 UTC  
 **Investigation source:** Supplied synthetic evidence
 
 The investigation examined a reported invoice email to determine whether it was legitimate or malicious, identify affected recipients, review user interactions and assess whether there was evidence of account compromise.
 
-## 2. Message Identification and Correlation
+## 3. Message Identification and Correlation
 
 Two invoice messages were examined:
 
@@ -22,7 +48,7 @@ The Network Message ID was used to correlate recipient records and distinguish t
 
 The suspicious invoice NW-4821 was delivered to Maya Perera and Liam Chen. Both records contained the same Network Message ID, indicating that they received copies of the same message.
 
-## 3. Email Header and Authentication Analysis
+## 4. Email Header and Authentication Analysis
 
 The legitimate invoice NW-4820 used the approved supplier domain `northwind-supply.example`.
 
@@ -37,7 +63,7 @@ The suspicious invoice NW-4821 showed inconsistencies:
 
 The authentication results did not establish alignment between the sending domain and the visible From domain. This was a significant indicator of suspicious email activity.
 
-## 4. Subject Collision Analysis
+## 5. Subject Collision Analysis
 
 An internal training email sent to Liam Chen had the same invoice subject, `Invoice NW-4821`.
 
@@ -47,7 +73,7 @@ The internal training email was therefore treated as a separate message rather t
 
 This demonstrates why subject lines alone are not sufficient for email investigation. Message identifiers and sender information are important for accurate correlation.
 
-## 5. URL Click Analysis
+## 6. URL Click Analysis
 
 The supplied URL click evidence showed:
 
@@ -59,7 +85,7 @@ No matching suspicious-message click record was supplied for Liam. This is a tel
 
 A blocked URL click does not establish that an account was compromised.
 
-## 6. Sign-in Analysis
+## 7. Sign-in Analysis
 
 The sign-in evidence showed:
 
@@ -71,7 +97,7 @@ No successful sign-in from the unrecognised source was supplied.
 
 The failed sign-in requires further identity investigation, but it does not establish successful unauthorised access or credential compromise.
 
-## 7. Post-delivery Remediation
+## 8. Post-delivery Remediation
 
 The supplied post-delivery evidence recorded that Maya's suspicious NW-4821 message was moved to quarantine through Zero-hour Auto Purge (ZAP).
 
@@ -79,7 +105,7 @@ Liam's suspicious message remained in the Inbox in the latest supplied message r
 
 Ava's suspicious follow-up message was recorded as blocked and quarantined.
 
-## 8. Final Findings and Disposition
+## 9. Final Findings and Disposition
 
 | Finding | Disposition | Confidence |
 |---|---|---|
@@ -90,9 +116,9 @@ Ava's suspicious follow-up message was recorded as blocked and quarantined.
 | Maya's failed sign-in | Requires identity investigation | Medium |
 | Successful account compromise | Not established by supplied evidence | High |
 
-## 9. Evidence Limitations
+## 10. Evidence Limitations
 
-The investigation was based on the supplied synthetic evidence. The following limitations were identified:
+The synthetic incident investigation was based on the supplied evidence. The following limitations were identified:
 
 - No matching suspicious-message click record was supplied for Liam.
 - A failed sign-in was recorded for Maya, but no successful sign-in from the unrecognised source was supplied.
@@ -100,7 +126,7 @@ The investigation was based on the supplied synthetic evidence. The following li
 
 These limitations should remain visible in the investigation record and SOC handover.
 
-## 10. Conclusion
+## 11. Conclusion
 
 Invoice NW-4821 was identified as a phishing message with high confidence based on sender-domain inconsistencies, authentication misalignment and the supplied Defender verdict and remediation evidence.
 
