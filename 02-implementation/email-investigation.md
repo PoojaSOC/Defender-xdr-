@@ -2,9 +2,9 @@
 
 ## 1. Objective
 
-The objective of this practical exercise was to investigate email activity using Microsoft Defender Explorer, review message details, examine URL information and understand the available email threat protection telemetry.
+The objective of these practical exercises was to investigate email activity using Microsoft Defender Explorer, review message details, examine authentication results, inspect URLs and attachments, and understand the available email threat protection telemetry.
 
-Testing was conducted using authorised pilot mailboxes and benign test emails in a Microsoft 365 lab environment.
+Testing was conducted using authorised pilot mailboxes and benign emails in a Microsoft 365 lab environment.
 
 ## 2. Investigation Environment
 
@@ -14,7 +14,7 @@ Testing was conducted using authorised pilot mailboxes and benign test emails in
 | Email security | Microsoft Defender for Office 365 Plan 2 |
 | Investigation tool | Microsoft Defender Explorer |
 | URL protection | Safe Links |
-| Test accounts | Maya Perera, Liam Chen and Ava Morgan |
+| Pilot test accounts | Maya Perera, Liam Chen and Ava Morgan |
 | Test content | Harmless test emails and safe URLs |
 
 ## 3. Investigation Procedure
@@ -97,44 +97,74 @@ Although test URLs were opened by users, corresponding URL click telemetry was n
 
 Therefore, successful URL opening and the availability of click telemetry were documented as separate observations.
 
-## 4. Live Lab Observations
+## 4. Practical Investigation – Microsoft Security Weekly PIM Digest
+
+A separate investigation was performed using a Microsoft Security weekly PIM digest email in Microsoft Defender Explorer.
+
+This exercise provided additional practice in reviewing email authentication, message headers, URLs and attachments.
+
+### Investigation details
+
+| Item | Observed details |
+|---|---|
+| Email | Microsoft Security weekly PIM digest |
+| Recipient | Authorised lab administrator mailbox (address redacted) |
+| Date received | 26 December 2026 |
+| Time received | 4:01 PM |
+| Platform | Microsoft Defender XDR |
+| Investigation area | Email & collaboration – Explorer |
+
+### Email delivery and authentication
+
+The following results were displayed in Defender Explorer:
+
+| Check | Observed result |
+|---|---|
+| Delivery action | Delivered |
+| Directionality | Inbound |
+| SPF | Pass |
+| DKIM | Pass |
+| DMARC | Pass |
+| Composite authentication | Pass |
+| Threat classification | None displayed |
+
+The email message headers were also reviewed to examine message routing information and transport details.
+
+**Microsoft Security PIM Digest – email message header review**
+
+![Email message header review](../Screenshots-Sanitized/Live-01-Email-Message-Header.png)
+
+### URL investigation
+
+The URL list was opened through the email details panel and exported to CSV.
+
+The investigation identified:
+
+- Total URLs: 11
+- URLs displaying a threat classification: None
+- All 11 URLs showed `Threat: None`.
+- The URLs included Microsoft documentation, Azure portal, Microsoft image resources and social media links.
+
+**Exported URL evidence:** `evidence/Live-02-Email-URLs.csv`
+
+A threat value of `None` means Defender did not display a threat classification for the URL during this investigation. It does not independently guarantee that the URL is safe.
+
+### Attachment investigation
+
+The Attachments section displayed **No Attachments**.
+
+No attachments were identified in the reviewed email.
+
+### Historical date limitation
+
+The Defender Explorer environment did not allow selection of the October 2026 investigation dates. The available date range was limited to more recent email records.
+
+Therefore, this PIM digest investigation was a separate practical exercise. It does not represent the October 2026 synthetic invoice incident.
+
+## 5. Live Lab Observations
 
 | Test | Observation | Result |
 |---|---|---|
 | Licence verification | Microsoft 365 E5 and Defender for Office 365 Plan 2 verified | Successful |
 | Pilot mailbox access | Test mailboxes accessed through Outlook | Successful |
-| Safe Links configuration | Built-in protection observed as enabled | Verified |
-| Maya test email | Test email delivered and message details reviewed | Observed |
-| Ava test email | Test email delivered and Explorer record reviewed | Observed |
-| Liam test email | Email delivered in Outlook, but matching Explorer record was not visible | Telemetry limitation |
-| Safe URL analysis | Extracted URL showed no threat classification | Observed |
-| URL click telemetry | Expected click records were not visible in reviewed records | Not confirmed |
-| External mail-flow test | Initial delivery attempt failed because the recipient mailbox was unavailable | Unsuccessful |
-
-## 5. Investigation Limitations
-
-The live tests were controlled benign tests, not a reproduction of the synthetic phishing incident.
-
-The following limitations were recorded:
-
-- URL click telemetry was not visible for the reviewed safe URL tests.
-- The Liam test email was received in Outlook, but a corresponding Explorer record was not visible.
-- The initial external mail-flow attempt failed because the recipient mailbox was unavailable.
-- A successful email delivery or URL opening does not by itself confirm that all expected Defender telemetry was generated.
-
-These observations were recorded without assuming that the protection feature had failed.
-
-## 6. Security Considerations
-
-- Testing was restricted to authorised pilot mailboxes.
-- Only harmless email content and safe URLs were used.
-- No real phishing payloads or credential-harvesting activities were performed.
-- Test results were recorded separately from the supplied synthetic incident evidence.
-
-## 7. Conclusion
-
-The practical exercise demonstrated how Microsoft Defender Explorer can be used to review email activity, message details, delivery information and extracted URL threat information.
-
-Safe Links Built-in protection was observed as enabled. The controlled tests also highlighted the importance of validating telemetry availability rather than assuming that every email or URL interaction will produce a visible investigation record.
-
-These live lab observations are separate from the synthetic invoice investigation documented in `01-investigation/`.
+| Safe
