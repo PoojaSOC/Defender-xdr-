@@ -1,42 +1,122 @@
 # Investigation Findings
 
-## 1. Live Email Investigation – Attachment and Security Review
+## 1. Live Validation and Practical Email Investigations
 
-This section records findings from the controlled live email investigation performed in Microsoft Defender XDR. These results are separate from the synthetic suspicious invoice investigation documented in the following sections.
+This section documents the practical email investigations and live mail-flow validation performed in Microsoft Defender XDR. These activities are separate from the synthetic suspicious invoice incident documented later in this report.
 
-### 1.1 Attachment Investigation
+### 1.1 Practical Investigation 01 – Microsoft PIM Digest
 
-- **Attachment status:** No attachments.
-- **Finding:** Microsoft Defender did not identify any attachments in the investigated email.
-- **Security significance:** No email attachments were present for further investigation or attachment scanning.
+#### Email overview
 
-### 1.2 Authentication Results
+- **Email:** Microsoft PIM Digest
+- **Recipient:** Recorded in the live Defender investigation
+- **Delivery status:** Delivered
 
-The email authentication section in Microsoft Defender displayed:
+#### Security observations
 
-| Authentication check | Result displayed |
+| Security field | Defender result |
 |---|---|
+| SPF | Passed |
+| DKIM | Passed |
+| DMARC | Passed |
+| URLs | 11 identified; all returned `Threat: None` |
+| Attachments | None |
+
+#### Analyst assessment
+
+The email was delivered successfully. The available authentication results showed that SPF, DKIM and DMARC passed.
+
+Microsoft Defender identified 11 URLs, and all returned `Threat: None`. No attachments were identified.
+
+Based on the available Defender results, no suspicious URL or attachment activity was identified during this practical investigation.
+
+### 1.2 Practical Investigation 02 – Tailspin Toys Proposal Review + Lunch
+
+#### Email overview
+
+- **Sender:** Lidia Holloway
+- **Recipient:** Recorded in the live Defender investigation
+- **Subject:** Tailspin Toys Proposal Review + Lunch
+- **Directionality:** Intra-org
+- **Delivery action:** Delivered to Deleted Items
+- **Original location:** Deleted Items
+- **Latest location:** Deleted Items
+
+#### Security observations
+
+| Security field | Defender result |
+|---|---|
+| Original threats | None |
+| Latest threats | None |
+| Threat classification | Not displayed |
+| SPF | Not displayed |
+| DKIM | None |
+| DMARC | None |
+| Composite authentication | Not displayed |
+| URLs | None |
+| Attachments | None |
+
+#### Analyst assessment
+
+The available Defender details showed no threat classification, URLs or attachments. The message was delivered to the Deleted Items folder.
+
+Authentication results were not available, so sender authenticity could not be fully assessed. The available information is insufficient to classify the email as malicious or definitively safe.
+
+#### Evidence
+
+- Email details screenshot.
+- Authentication results screenshot: `P03-02-Email-Authentication-Redacted.png`.
+
+#### Investigation limitation
+
+The plain-text message header could not be retrieved through the available header view. This prevented further header analysis.
+
+### 1.3 Live Mail-Flow Validation
+
+A live mail-flow test was attempted using the lab administrator account to check how Microsoft Defender captured and displayed the test message.
+
+#### Test results
+
+| Investigation area | Result |
+|---|---|
+| Test activity | Email attempted from the lab administrator account |
+| Defender visibility | Message captured in Defender Explorer |
+| Delivery status | Failed |
+| Delivery action | Blocked |
+| Threat classification | None |
 | DMARC | None |
 | DKIM | None |
-| SPF | Not displayed |
-| Composite authentication | Not displayed |
+| SPF | Not provided |
+| URLs | None |
+| Attachments | None |
+| Delivery failure reason | Recipient mailbox unavailable |
 
-**Finding:** Authentication could not be verified from the available Microsoft Defender details. No conclusion about sender authenticity can be made from these results alone.
+#### Analyst assessment
 
-**Evidence limitation:** The displayed results do not confirm that authentication checks passed or failed. Further investigation would require access to the original message headers or additional authentication details.
+Microsoft Defender Explorer captured the attempted test message. However, delivery failed because the recipient mailbox was unavailable, and the delivery action was recorded as Blocked.
 
-### 1.2 Live Email Investigation Summary
+No threat classification, URLs or attachments were identified in the available details. The authentication fields were not available or did not show successful authentication results.
 
-| Investigation area | Finding |
+This test demonstrates that the message was visible in Defender Explorer even though delivery did not succeed.
+
+**Important:** This was a live mail-flow validation test. The delivery failure should not be interpreted as a phishing detection or evidence of a malicious email.
+
+#### Evidence
+
+- `P03-Live-Mail-Flow-Defender-Details.png`
+- `P03-Live-Mail-Flow-Delivery-Failure.png`
+
+### 1.4 Live Validation Summary
+
+| Practical investigation | Main findings |
 |---|---|
-| Email delivery | Delivered |
-| Email authentication | SPF, DKIM and DMARC passed |
-| URL investigation | 11 URLs identified; all returned `Threat: None` |
-| Attachment investigation | No attachments identified |
+| Microsoft PIM Digest | Delivered; SPF, DKIM and DMARC passed; 11 URLs returned `Threat: None`; no attachments |
+| Tailspin Toys Proposal Review + Lunch | Delivered to Deleted Items; no threat classification displayed; authentication unavailable; no URLs or attachments |
+| Live mail-flow test | Message captured in Defender Explorer; delivery blocked because recipient mailbox was unavailable |
 
-The controlled live investigation demonstrates how a SOC analyst reviews email delivery, authentication results, URLs and attachments in Microsoft Defender XDR.
+These practical investigations demonstrate how a SOC analyst can review message delivery, authentication information, URL and attachment details, and mail-flow outcomes in Microsoft Defender XDR.
 
-**Evidence note:** These findings relate only to the controlled live lab email. They must not be interpreted as findings from the synthetic suspicious invoice incident.
+**Evidence distinction:** The results in this section come from the live lab investigations. They are not evidence about the synthetic suspicious invoice messages in the incident investigation that follows.
 
 ---
 
