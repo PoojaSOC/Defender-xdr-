@@ -2,7 +2,7 @@
 
 ## 1. Live Validation and Practical Email Investigations
 
-This section documents the practical email investigations and live mail-flow validation performed in Microsoft Defender XDR. These activities are separate from the synthetic suspicious invoice incident documented later in this report.
+This section documents the practical email investigations and live mail-flow validation performed in Microsoft Defender XDR. These activities were conducted in the live Microsoft 365 lab environment and are separate from the synthetic suspicious invoice incident documented in Sections 2–11.
 
 ### 1.1 Practical Investigation 01 – Microsoft PIM Digest
 
@@ -28,7 +28,7 @@ The email was delivered successfully. The available authentication results showe
 
 Microsoft Defender identified 11 URLs, and all returned `Threat: None`. No attachments were identified.
 
-Based on the available Defender results, no suspicious URL or attachment activity was identified during this practical investigation.
+Based on the available Defender results, no suspicious URL or attachment activity was identified during this practical investigation. These results relate only to this email and do not establish that all email activity in the environment was safe.
 
 ### 1.2 Practical Investigation 02 – Tailspin Toys Proposal Review + Lunch
 
@@ -60,20 +60,27 @@ Based on the available Defender results, no suspicious URL or attachment activit
 
 The available Defender details showed no threat classification, URLs or attachments. The message was delivered to the Deleted Items folder.
 
-Authentication results were not available, so sender authenticity could not be fully assessed. The available information is insufficient to classify the email as malicious or definitively safe.
+The available authentication information was incomplete. SPF and composite authentication were not displayed, while DKIM and DMARC showed `None`. These results do not establish successful email authentication.
+
+Sender authenticity could therefore not be fully assessed. The available information was insufficient to classify the email as malicious or definitively safe.
 
 #### Evidence
 
-- Email details screenshot.
-- Authentication results screenshot: `P03-02-Email-Authentication-Redacted.png`.
+**Email authentication results**
+
+![Email authentication results](../Screenshots-Sanitized/02-Authentication-Results.png)
+
+**Message header view limitation**
+
+![Message header view limitation](../Screenshots-Sanitized/P03-02-Email-Header-View-Limitation.png)
 
 #### Investigation limitation
 
-The plain-text message header could not be retrieved through the available header view. This prevented further header analysis.
+The plain-text message header could not be retrieved through the available header view. This prevented further analysis of the complete message header and its authentication details.
 
 ### 1.3 Live Mail-Flow Validation
 
-A live mail-flow test was attempted using the lab administrator account to check how Microsoft Defender captured and displayed the test message.
+A live mail-flow test was attempted using the lab administrator account to check how Microsoft Defender captured and displayed a test message.
 
 #### Test results
 
@@ -95,28 +102,33 @@ A live mail-flow test was attempted using the lab administrator account to check
 
 Microsoft Defender Explorer captured the attempted test message. However, delivery failed because the recipient mailbox was unavailable, and the delivery action was recorded as Blocked.
 
-No threat classification, URLs or attachments were identified in the available details. The authentication fields were not available or did not show successful authentication results.
+No threat classification, URLs or attachments were identified in the available details. The authentication fields did not provide successful authentication results.
 
-This test demonstrates that the message was visible in Defender Explorer even though delivery did not succeed.
+This test demonstrates that the attempted message was visible in Defender Explorer even though delivery did not succeed.
 
 **Important:** This was a live mail-flow validation test. The delivery failure should not be interpreted as a phishing detection or evidence of a malicious email.
 
 #### Evidence
 
-- `P03-Live-Mail-Flow-Defender-Details.png`
-- `P03-Live-Mail-Flow-Delivery-Failure.png`
+**Live mail-flow test – Defender message details**
+
+![Live mail-flow Defender details](../Screenshots-Sanitized/P03-Live-Mail-Flow-Defender-Details.png)
+
+**Live mail-flow test – Delivery failure**
+
+![Live mail-flow delivery failure](../Screenshots-Sanitized/P03-Live-Mail-Flow-Delivery-Failure.png)
 
 ### 1.4 Live Validation Summary
 
 | Practical investigation | Main findings |
 |---|---|
 | Microsoft PIM Digest | Delivered; SPF, DKIM and DMARC passed; 11 URLs returned `Threat: None`; no attachments |
-| Tailspin Toys Proposal Review + Lunch | Delivered to Deleted Items; no threat classification displayed; authentication unavailable; no URLs or attachments |
-| Live mail-flow test | Message captured in Defender Explorer; delivery blocked because recipient mailbox was unavailable |
+| Tailspin Toys Proposal Review + Lunch | Delivered to Deleted Items; no threat classification displayed; authentication information incomplete; no URLs or attachments |
+| Live mail-flow test | Message captured in Defender Explorer; delivery blocked because the recipient mailbox was unavailable |
 
 These practical investigations demonstrate how a SOC analyst can review message delivery, authentication information, URL and attachment details, and mail-flow outcomes in Microsoft Defender XDR.
 
-**Evidence distinction:** The results in this section come from the live lab investigations. They are not evidence about the synthetic suspicious invoice messages in the incident investigation that follows.
+**Evidence distinction:** The results in this section come from live lab investigations. They are not evidence about the synthetic suspicious invoice messages in the incident investigation that follows.
 
 ---
 
@@ -129,6 +141,8 @@ These practical investigations demonstrate how a SOC analyst can review message 
 **Investigation source:** Supplied synthetic evidence
 
 The investigation examined a reported invoice email to determine whether it was legitimate or malicious, identify affected recipients, review user interactions and assess whether there was evidence of account compromise.
+
+The incident analysis in this section is based on the supplied synthetic evidence pack, not events observed in the live Microsoft 365 lab.
 
 ## 3. Message Identification and Correlation
 
@@ -158,6 +172,8 @@ The suspicious invoice NW-4821 showed inconsistencies:
 
 The authentication results did not establish alignment between the sending domain and the visible From domain. This was a significant indicator of suspicious email activity.
 
+The suspicious message therefore could not be treated as an authenticated communication from the approved supplier domain.
+
 ## 5. Subject Collision Analysis
 
 An internal training email sent to Liam Chen had the same invoice subject, `Invoice NW-4821`.
@@ -178,7 +194,7 @@ The supplied URL click evidence showed:
 
 No matching suspicious-message click record was supplied for Liam. This is a telemetry limitation and does not prove that he did not interact with the suspicious message.
 
-A blocked URL click does not establish that an account was compromised.
+A blocked URL click does not establish that an account was compromised. It records that the navigation was blocked in the available managed Outlook client telemetry.
 
 ## 7. Sign-in Analysis
 
@@ -192,39 +208,47 @@ No successful sign-in from the unrecognised source was supplied.
 
 The failed sign-in requires further identity investigation, but it does not establish successful unauthorised access or credential compromise.
 
+Additional identity and session evidence would be required to assess whether any account activity was associated with the suspicious email.
+
 ## 8. Post-delivery Remediation
 
 The supplied post-delivery evidence recorded that Maya's suspicious NW-4821 message was moved to quarantine through Zero-hour Auto Purge (ZAP).
 
 Liam's suspicious message remained in the Inbox in the latest supplied message record. It therefore requires further containment.
 
-Ava's suspicious follow-up message was recorded as blocked and quarantined.
+Ava's suspicious follow-up message was recorded as blocked and quarantined. This was a separate message from the legitimate NW-4820 invoice.
 
 ## 9. Final Findings and Disposition
 
-| Finding | Disposition | Confidence |
-|---|---|---|
-| Invoice NW-4820 | Legitimate | High |
-| Invoice NW-4821 | Phishing | High |
-| Internal training email | Separate legitimate training message | High |
-| Maya's blocked URL interaction | Blocked navigation recorded | High |
-| Maya's failed sign-in | Requires identity investigation | Medium |
-| Successful account compromise | Not established by supplied evidence | High |
+| Finding | Disposition |
+|---|---|
+| Invoice NW-4820 | Legitimate supplier invoice |
+| Invoice NW-4821 | Phishing |
+| Internal training email | Separate legitimate training message |
+| Maya's blocked URL interaction | Blocked navigation recorded |
+| Maya's failed sign-in | Requires further identity investigation |
+| Successful account compromise | Not established by the supplied evidence |
+
+The phishing classification is supported by the sender-domain inconsistencies, authentication misalignment, supplied Defender phishing verdict and post-delivery remediation evidence.
+
+The evidence does not establish that either Maya's or Liam's account was successfully compromised.
 
 ## 10. Evidence Limitations
 
 The synthetic incident investigation was based on the supplied evidence. The following limitations were identified:
 
 - No matching suspicious-message click record was supplied for Liam.
+- Click evidence covered managed Outlook clients only.
+- Browser history, unmanaged-client telemetry, mailbox audit records and session data were not furnished.
 - A failed sign-in was recorded for Maya, but no successful sign-in from the unrecognised source was supplied.
 - The available evidence did not establish credential entry or successful account compromise.
 
-These limitations should remain visible in the investigation record and SOC handover.
+These limitations should remain visible in the investigation record and SOC handover. Further evidence would be required before making a conclusion about successful account compromise or the full extent of user interaction.
 
 ## 11. Conclusion
 
-Invoice NW-4821 was identified as a phishing message with high confidence based on sender-domain inconsistencies, authentication misalignment and the supplied Defender verdict and remediation evidence.
+Invoice NW-4821 was identified as a phishing message with high confidence based on sender-domain inconsistencies, authentication misalignment, the supplied Defender verdict and remediation evidence.
 
 The investigation supports containment of Liam's remaining suspicious message and further identity investigation for Maya's failed sign-in.
 
-There is insufficient evidence to conclude that either account was successfully compromised.
+There is insufficient evidence to conclude that either account was successfully compromised. Additional identity, mailbox and session evidence would be required to assess potential account exposure.
