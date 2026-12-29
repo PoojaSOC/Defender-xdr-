@@ -60,6 +60,33 @@ It included:
 
 The synthetic evidence represents the investigation scenario and is kept separate from observations made in the live Microsoft 365 environment.
 
+## 3. Project Investigation Workflow
+
+The project included two separate evidence activities: practical testing in a live Microsoft 365 lab and investigation of the supplied synthetic invoice incident.
+
+```mermaid
+flowchart TD
+    A["Project 03: Microsoft Defender XDR"]
+
+    A --> B["Live Microsoft 365 Lab"]
+    A --> C["Synthetic Invoice Investigation"]
+
+    B --> D["Pilot Mailboxes and Safe Links"]
+    D --> E["Controlled Email Testing"]
+    E --> F["Defender Explorer Review"]
+    F --> G["Authentication, Headers, URLs and Attachments"]
+
+    C --> H["Suspicious Invoice NW-4821"]
+    H --> I["Message and Recipient Analysis"]
+    I --> J["URL Click and Sign-in Evidence"]
+    J --> K["ZAP and Quarantine Review"]
+    K --> L["Phishing Confirmed"]
+
+    G --> M["Validation and Documentation"]
+    L --> M
+    M --> N["SOC Handover and Follow-up Actions"]
+```
+
 ## 3. Investigation Findings
 
 The investigation identified four relevant message records involving three recipients.
