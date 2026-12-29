@@ -10,6 +10,21 @@ This section records findings from the controlled live email investigation perfo
 - **Finding:** Microsoft Defender did not identify any attachments in the investigated email.
 - **Security significance:** No email attachments were present for further investigation or attachment scanning.
 
+### 1.2 Authentication Results
+
+The email authentication section in Microsoft Defender displayed:
+
+| Authentication check | Result displayed |
+|---|---|
+| DMARC | None |
+| DKIM | None |
+| SPF | Not displayed |
+| Composite authentication | Not displayed |
+
+**Finding:** Authentication could not be verified from the available Microsoft Defender details. No conclusion about sender authenticity can be made from these results alone.
+
+**Evidence limitation:** The displayed results do not confirm that authentication checks passed or failed. Further investigation would require access to the original message headers or additional authentication details.
+
 ### 1.2 Live Email Investigation Summary
 
 | Investigation area | Finding |
